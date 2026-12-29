@@ -10,29 +10,38 @@ export default function Footer() {
     <footer id="contact" className="bg-[#142A50] text-white">
       <div className="max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-          {/* Simplified SO monogram */}
+          {/* Stefan portrait with SO monogram at the bottom */}
           <div className="lg:col-span-4">
-            <div className="w-full max-w-[300px] aspect-square rounded-lg bg-[#0D1E3A] border border-[#25416E] flex items-center justify-center p-6">
-              <svg
-                viewBox="0 0 280 280"
-                className="w-full h-full"
-                role="img"
-                aria-label="SO logo"
-              >
-                <text
-                  x="140"
-                  y="148"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fill="#FFFFFF"
-                  fontSize="128"
-                  fontWeight="700"
-                  letterSpacing="-4"
-                  fontFamily="Plus Jakarta Sans, sans-serif"
+            <div className="w-full max-w-[300px] rounded-lg overflow-hidden bg-[#0D1E3A] border border-[#25416E] flex flex-col">
+              <div className="w-full aspect-[4/5] overflow-hidden bg-[#0D1E3A]">
+                <img
+                  src="/assets/aistudio/IMG_0165_3c3468ab.jpg"
+                  alt="Stefan Ojietu"
+                  className="w-full h-full object-cover object-[50%_18%] block"
+                />
+              </div>
+              <div className="px-4 py-3 bg-[#0D1E3A] border-t border-[#25416E] flex items-center justify-center">
+                <svg
+                  viewBox="0 0 120 48"
+                  className="h-9 w-auto"
+                  role="img"
+                  aria-label="SO logo"
                 >
-                  SO
-                </text>
-              </svg>
+                  <text
+                    x="60"
+                    y="26"
+                    textAnchor="middle"
+                    dominantBaseline="middle"
+                    fill="#FFFFFF"
+                    fontSize="44"
+                    fontWeight="700"
+                    letterSpacing="-2"
+                    fontFamily="Plus Jakarta Sans, sans-serif"
+                  >
+                    SO
+                  </text>
+                </svg>
+              </div>
             </div>
           </div>
 
