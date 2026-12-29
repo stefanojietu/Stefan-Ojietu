@@ -1,117 +1,98 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { Orbit, Menu, X, ArrowUpRight, Clock } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl } from "../data/services";
 
 interface NavbarProps {
   onScrollTo: (id: string) => void;
   activeSection: string;
 }
 
+const NAV_ITEMS = [
+  { label: "Repairs", id: "repairs" },
+  { label: "Free Estimate", id: "estimate" },
+  { label: "How It Works", id: "process" },
+  { label: "Web & Apps", id: "side-projects" },
+];
+
 export default function Navbar({ onScrollTo, activeSection }: NavbarProps) {
   const [isOpen, setIsOpen] = useState(false);
-  const [currentTime, setCurrentTime] = useState("");
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      // Format as HH:MM:SS format
-      const options: Intl.DateTimeFormatOptions = {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      };
-      setCurrentTime(now.toLocaleTimeString("en-GB", options));
-    };
-
-    updateTime();
-    const timer = setInterval(updateTime, 1000);
-    return () => clearInterval(timer);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navItems = [
-    { label: "Portfolio", id: "projects" },
-    { label: "Our Process", id: "process" },
-    { label: "Estimate Cost", id: "estimator" },
-    { label: "Designer", id: "designer" },
-  ];
+  const quickWhatsAppUrl = buildWhatsAppUrl(
+    "Hi Stefan, I need help with a computer issue and would like a free estimate."
+  );
 
   return (
-    <motion.header 
-      id="site-header"
-      initial={{ y: -30, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 right-0 z-50 px-4 pt-4 md:pt-6 pointer-events-none"
+    <header
+      className={`sticky top-0 z-50 transition-colors duration-200 ${
+        scrolled
+          ? "bg-[#0D1E3A]/95 backdrop-blur-md border-b border-[#25416E]"
+          : "bg-[#0D1E3A] border-b border-transparent"
+      }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between bg-neutral-900/90 text-neutral-100 backdrop-blur-md px-4 py-3 md:px-6 rounded-2xl border border-neutral-800/80 shadow-2xl pointer-events-auto">
-        {/* Brand Logo */}
-        <button 
-          id="nav-logo"
-          onClick={() => {
+      <div className="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-element brand wordmark */}
+        <a
+          href="#top"
+          onClick={(e) => {
+            e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
             setIsOpen(false);
           }}
-          className="flex items-center gap-2.5 font-display text-base font-bold tracking-tight text-neutral-50 hover:opacity-85 transition-opacity duration-300 pointer-events-auto cursor-pointer"
+          className="font-display font-semibold text-base tracking-[-0.02em] text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA] rounded-sm"
         >
-          <div id="nav-logo-icon" className="h-6 w-6 rounded-lg bg-white text-neutral-950 flex items-center justify-center font-mono text-xs font-bold shadow-sm">
-            SO
-          </div>
-          <span className="hidden sm:inline">Stefan Ojietu</span>
-          <span className="text-neutral-400 font-normal text-xs font-mono hidden md:inline ml-1 border-l border-neutral-800 pl-3">
-            WEB DESIGN
-          </span>
-        </button>
+          Stefan Ojietu
+        </a>
 
-        {/* Desktop Navigation */}
-        <nav id="desktop-nav" className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => {
+        {/* Zone 2: Clean single-line navigation links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7"
+        >
+          {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <button
                 key={item.id}
-                id={`nav-link-${item.id}`}
+                type="button"
                 onClick={() => onScrollTo(item.id)}
-                className={`px-4 py-1.5 rounded-lg text-xs font-medium tracking-tight transition-all duration-300 relative cursor-pointer ${
-                  isActive ? "text-neutral-950 font-semibold" : "text-neutral-400 hover:text-neutral-100"
+                className={`text-sm whitespace-nowrap shrink-0 py-1 border-b transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#60A5FA] ${
+                  isActive
+                    ? "text-white font-medium border-white"
+                    : "text-[#C9D6E8] border-transparent hover:text-white hover:border-[#60A5FA]"
                 }`}
               >
-                <span className="relative z-10">{item.label}</span>
-                {isActive && (
-                  <motion.div
-                    layoutId="active-indicator"
-                    className="absolute inset-0 bg-white rounded-lg shadow-sm"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                  />
-                )}
+                {item.label}
               </button>
             );
           })}
         </nav>
 
-        {/* Right Info: Time Clock / Free Consultation */}
-        <div id="nav-right-actions" className="flex items-center gap-4">
-          {/* Time dynamic widget */}
-          <div id="dynamic-time-widget" className="hidden lg:flex items-center gap-1.5 bg-neutral-800/50 border border-neutral-700/30 px-3 py-1 rounded-lg text-neutral-300 font-mono text-[10px] tracking-widest uppercase">
-            <Clock className="h-3 w-3 animate-pulse text-indigo-400" />
-            <span>UTC {currentTime}</span>
-          </div>
-
-          <button
-            id="nav-cta-btn"
-            onClick={() => onScrollTo("estimator")}
-            className="hidden sm:flex items-center gap-1 bg-white text-neutral-950 font-semibold text-xs py-2 px-3.5 rounded-xl hover:bg-neutral-100 active:scale-95 transition-all duration-200 cursor-pointer shadow-md shadow-black/10"
+        {/* Zone 3: Single primary action */}
+        <div className="flex items-center gap-3 shrink-0">
+          <a
+            href={quickWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 bg-[#188652] hover:bg-[#126E42] text-white text-sm font-medium px-4 py-2 rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
-            <span>Hire Me</span>
-            <ArrowUpRight className="h-3.5 w-3.5 stroke-[2.5]" />
-          </button>
+            <MessageCircle className="h-4 w-4 shrink-0" />
+            <span>WhatsApp Estimate</span>
+          </a>
 
-          {/* Mobile hamburger menu */}
           <button
-            id="mobile-nav-toggle"
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-neutral-300 hover:text-neutral-100 rounded-lg hover:bg-neutral-800/40 cursor-pointer"
-            aria-label="Toggle menu"
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            className="md:hidden inline-flex items-center justify-center h-11 w-11 text-white hover:bg-[#18335E] rounded-md transition-colors cursor-pointer"
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isOpen}
           >
             {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -119,54 +100,41 @@ export default function Navbar({ onScrollTo, activeSection }: NavbarProps) {
       </div>
 
       {/* Mobile Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            id="mobile-menu-drawer"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="absolute top-full left-4 right-4 mt-2 bg-neutral-900 border border-neutral-800 rounded-2xl shadow-xl shadow-black/40 p-4 overflow-hidden md:hidden pointer-events-auto"
-          >
-            <div id="mobile-menu-links-container" className="flex flex-col gap-2">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  id={`mobile-nav-link-${item.id}`}
-                  onClick={() => {
-                    onScrollTo(item.id);
-                    setIsOpen(false);
-                  }}
-                  className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold tracking-tight transition-all text-neutral-300 hover:bg-neutral-800/50 ${
-                    activeSection === item.id ? "bg-neutral-800 text-white" : ""
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-
-              <div className="border-t border-neutral-800 mt-2 pt-3 flex flex-col gap-2">
-                <div id="mobile-time-indicator" className="flex items-center gap-1.5 px-3 py-2 text-neutral-400 font-mono text-[10px] tracking-wider">
-                  <Clock className="h-3.5 w-3.5 text-indigo-400" />
-                  <span>UTC TIME: {currentTime}</span>
-                </div>
-                <button
-                  id="mobile-cta-btn"
-                  onClick={() => {
-                    onScrollTo("estimator");
-                    setIsOpen(false);
-                  }}
-                  className="w-full flex items-center justify-center gap-1 bg-white text-neutral-950 font-bold text-sm py-3 rounded-xl hover:bg-neutral-200 active:scale-95 transition-all cursor-pointer"
-                >
-                  <span>Request Estimate</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.header>
+      {isOpen && (
+        <div className="md:hidden bg-[#142A50] border-b border-[#25416E] px-5 py-4 space-y-1">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  onScrollTo(item.id);
+                  setIsOpen(false);
+                }}
+                className={`w-full text-left py-3 px-2 text-base border-b border-[#25416E] last:border-b-0 transition-colors cursor-pointer ${
+                  isActive
+                    ? "text-white font-semibold"
+                    : "text-[#C9D6E8] hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+          <div className="pt-3">
+            <a
+              href={quickWhatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#188652] hover:bg-[#126E42] text-white text-sm font-medium px-4 py-3 rounded-md transition-colors"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span>Message on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
   );
 }

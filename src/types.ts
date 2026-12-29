@@ -1,25 +1,36 @@
-export interface Project {
-  id: string;
+export interface RepairService {
+  index: string;
   title: string;
-  category: "school" | "realestate" | "business";
-  categoryLabel: string;
-  description: string;
-  detailedDescription: string;
-  image: string;
-  year: string;
-  stats: { label: string; value: string }[];
-  features: string[];
-  techStack: string[];
-  liveUrl?: string;
+  summary: string;
+  typicalTurnaround: string;
+  commonIssues: string[];
+  audience: string;
+  whatsappTopic: string;
 }
 
-export interface ProcessStep {
+export interface VisitStep {
   number: string;
   title: string;
-  description: string;
+  detail: string;
 }
 
-export interface DesignPhilosophy {
-  concept: string;
+export interface SideProject {
+  id: string;
+  title: string;
+  category: string;
+  year: string;
+  summary: string;
+  liveUrl: string;
+}
+
+export interface AudienceProfile {
+  label: string;
+  headline: string;
   description: string;
+  examples: string[];
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }

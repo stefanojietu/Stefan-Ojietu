@@ -1,155 +1,169 @@
+import { useState } from "react";
 import { motion } from "motion/react";
-import { ArrowDown, CheckCircle, GraduationCap, Building2, Briefcase } from "lucide-react";
+import { MessageCircle, ArrowDown, Monitor } from "lucide-react";
+import { BUSINESS_INFO, buildWhatsAppUrl } from "../data/services";
+import officeSetupIllus from "../assets/images/illus_home_office_setup_1798541990613.jpg";
 
 interface HeroProps {
   onScrollTo: (id: string) => void;
 }
 
+const QUICK_FACTS = [
+  {
+    label: "Callout model",
+    value: "Home & office visits",
+    note: "No waiting in repair shop queues",
+  },
+  {
+    label: "First step",
+    value: "Free WhatsApp estimate",
+    note: "Send a photo or brief symptom",
+  },
+  {
+    label: "Coverage",
+    value: "Across Lagos",
+    note: "Ikotun, Igando, Surulere, Ikeja, Lekki",
+  },
+  {
+    label: "Direct line",
+    value: "08064763992",
+    note: "Call or WhatsApp Stefan directly",
+    mono: true,
+  },
+];
+
 export default function Hero({ onScrollTo }: HeroProps) {
-  const specializations = [
-    {
-      icon: GraduationCap,
-      num: "01",
-      label: "Schools & Academies",
-      description: "Structured academic portals, course directories, and real-time student access. Focused on clear navigation, visual contrast, and deep search filters.",
-      color: "bg-zinc-800/40 text-amber-400 border-zinc-800"
-    },
-    {
-      icon: Building2,
-      num: "02",
-      label: "Luxury Real Estate",
-      description: "Immersive architectural displays, wide side-scrolling catalog views, and modern filter grids. Handcrafted for supreme visual impact and leads.",
-      color: "bg-zinc-800/40 text-emerald-400 border-zinc-800"
-    },
-    {
-      icon: Briefcase,
-      num: "03",
-      label: "Business & Personal Hubs",
-      description: "Sleek Swiss-style brand interfaces, bold minimalist landing components, and high-converting contact funnels. Engineered to showcase expertise.",
-      color: "bg-zinc-800/40 text-indigo-400 border-zinc-800"
-    },
-  ];
+  const [bannerFailed, setBannerFailed] = useState(false);
+
+  const heroWhatsAppUrl = buildWhatsAppUrl(
+    "Hi Stefan, I'm having trouble with my computer and would like a free estimate."
+  );
 
   return (
-    <section id="hero-section" className="relative min-h-[95vh] flex flex-col justify-center pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden px-4">
-      {/* Decorative subtle background grid lines */}
-      <div className="absolute inset-0 z-0 pointer-events-none opacity-[0.05] bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:24px_24px]" />
-      
-      <div className="max-w-7xl mx-auto w-full z-10">
-        
-        {/* Availability Badge */}
-        <motion.div
-          id="hero-availability"
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2 bg-zinc-900 text-zinc-100 rounded-full px-4 py-1.5 text-[11px] font-medium uppercase tracking-wider mb-8 border border-zinc-800 shadow-sm"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-          </span>
-          <span>AVAILABLE FOR NEW PROJECTS</span>
-        </motion.div>
-
-        {/* Big Display Title - Stark Layout */}
-        <motion.h1
-          id="hero-title"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: "easeOut" }}
-          className="font-display text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight text-zinc-100 leading-[1.05] mb-6"
-        >
-          CRAFTING HIGH-CONVERSION <br className="hidden md:inline" />
-          <span className="text-zinc-500 font-light italic">WEBSITES</span> WITH PURPOSE.
-        </motion.h1>
-
-        {/* Subtitle / Paragraph */}
-        <motion.p
-          id="hero-subtitle"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-          className="text-base sm:text-lg md:text-xl text-zinc-400 max-w-3xl font-normal leading-relaxed mb-10"
-        >
-          Hey, I'm Stefan Ojietu. I design websites that are simple, beautiful, and structured like physical architecture.
-          Specialized in high-fidelity interactive solutions for academies, luxury real estate, commercial brands, and ambitious individuals.
-        </motion.p>
-
-        {/* Quick Action Button Pairs - White/Black Stark contrast */}
-        <motion.div
-          id="hero-cta-group"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
-          className="flex flex-wrap items-center gap-4 mb-20"
-        >
-          <button
-            id="hero-view-work-btn"
-            onClick={() => onScrollTo("projects")}
-            className="bg-white text-zinc-950 font-bold text-sm px-6 py-3.5 rounded-xl hover:bg-zinc-200 active:scale-98 transition-all duration-200 cursor-pointer shadow-md inline-flex items-center gap-2"
+    <section
+      id="top"
+      className="bg-[#0D1E3A] text-white pt-10 pb-14 md:pt-14 md:pb-20 border-b border-[#25416E]"
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-8">
+        {/* Asymmetric 2-column hero pairing core message with Stefan's actual banner */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left narrative column */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-6"
           >
-            <span>Explore Portfolio Showcase</span>
-            <ArrowDown className="h-4 w-4 animate-bounce text-zinc-950" />
-          </button>
+            <p className="text-sm text-[#C9D6E8] tracking-wide">
+              <span>{BUSINESS_INFO.role}</span>
+              <span className="mx-2 text-[#5E7BA3]" aria-hidden="true">
+                ·
+              </span>
+              <span>{BUSINESS_INFO.city}</span>
+            </p>
 
-          <button
-            id="hero-contact-trigger-btn"
-            onClick={() => onScrollTo("estimator")}
-            className="bg-zinc-900 border border-zinc-800 text-zinc-100 font-semibold text-sm px-6 py-3.5 rounded-xl hover:bg-zinc-800/80 active:scale-98 transition-all duration-200 cursor-pointer shadow-sm"
+            <h1 className="font-display font-semibold text-white tracking-[-0.03em] leading-[1.08] text-[clamp(2.3rem,4.4vw,3.8rem)] max-w-2xl">
+              Know how much it will{" "}
+              <span className="italic font-medium text-[#7FC4F7]">cost</span> to
+              fix your{" "}
+              <span className="italic font-medium text-[#7FC4F7]">computer</span>.
+            </h1>
+
+            <p className="text-base md:text-lg text-[#C9D6E8] leading-[1.65] max-w-xl">
+              Slow laptop, restart loop, blue screen, printer offline, or unstable
+              Wi-Fi? Stefan comes directly to your home or office for busy
+              professionals, students, and individuals—get an honest, free estimate
+              on WhatsApp today before you spend a naira.
+            </p>
+
+            <div className="pt-2 space-y-4">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                <a
+                  href={heroWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2.5 bg-[#188652] hover:bg-[#126E42] text-white font-medium text-sm sm:text-[15px] px-6 py-3.5 rounded-md transition-colors duration-150 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <MessageCircle className="h-4.5 w-4.5 shrink-0" />
+                  <span>Get a Free Estimate on WhatsApp</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={() => onScrollTo("estimate")}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-white border-b border-white/40 hover:border-white py-1 transition-colors duration-150 whitespace-nowrap cursor-pointer"
+                >
+                  <span>Build your issue note</span>
+                  <ArrowDown className="h-3.5 w-3.5" />
+                </button>
+              </div>
+
+              <p className="text-xs sm:text-sm text-[#9AB0CC]">
+                Direct call or WhatsApp:{" "}
+                <a
+                  href={`tel:+${BUSINESS_INFO.whatsappNumber}`}
+                  className="font-mono tabular-nums text-white underline decoration-[#25416E] underline-offset-4 hover:decoration-white transition-colors"
+                >
+                  08064763992
+                </a>
+                <span className="mx-2 text-[#5E7BA3]" aria-hidden="true">
+                  ·
+                </span>
+                <span>{BUSINESS_INFO.phoneDisplay}</span>
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Right column: Stefan's actual business banner */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
           >
-            Calculate Design Budget
-          </button>
-        </motion.div>
-
-        {/* Bento Grid Specializations container */}
-        <div className="mb-6">
-          <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-500 block mb-3">NICHE REPERTOIRE Showcase</span>
-          <h2 className="font-display font-light text-2xl sm:text-3xl text-zinc-200 tracking-tight">Three Pillars of Layout Design</h2>
+            <div className="relative w-full max-w-[460px] mx-auto lg:ml-auto lg:mr-0 rounded-lg overflow-hidden bg-[#0D1E3A] border border-[#25416E]">
+              {!bannerFailed ? (
+                <img
+                  src="/assets/aistudio/image_3c948aa7.png"
+                  alt="Stefan Ojietu computer repair banner: Know how much it will cost to fix your computer. Get a free estimate today. Call or WhatsApp 08064763992."
+                  referrerPolicy="no-referrer"
+                  onError={() => setBannerFailed(true)}
+                  className="w-full h-auto block"
+                />
+              ) : (
+                <img
+                  src={officeSetupIllus}
+                  alt="Flat illustration of laptop, monitor, Wi-Fi router, and office printer on a navy desk"
+                  className="w-full aspect-[4/3] object-cover block"
+                />
+              )}
+              {bannerFailed && (
+                <div className="sr-only">
+                  <Monitor />
+                </div>
+              )}
+            </div>
+          </motion.div>
         </div>
 
-        <motion.div
-          id="hero-specializations-grid"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-        >
-          {specializations.map((spec, i) => {
-            const IconComponent = spec.icon;
-            // The first item is a bit larger and prominent to act as bento hero visual
-            return (
-              <div
-                key={i}
-                id={`spec-card-${i}`}
-                className="group p-8 rounded-3xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all duration-300 flex flex-col justify-between cursor-pointer shadow-lg"
+        {/* Full-width 4-column unboxed strip below the hero split */}
+        <div className="mt-12 md:mt-16 pt-8 border-t border-[#25416E] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-y-6 gap-x-8">
+          {QUICK_FACTS.map((fact) => (
+            <div key={fact.label} className="space-y-1">
+              <p className="text-xs text-[#9AB0CC]">{fact.label}</p>
+              <p
+                className={`text-base font-semibold text-white tracking-[-0.01em] ${
+                  fact.mono ? "font-mono tabular-nums text-[15px]" : ""
+                }`}
               >
-                <div>
-                  <div className="flex justify-between items-start mb-6">
-                    <div id={`spec-icon-wrapper-${i}`} className={`h-11 w-11 rounded-xl flex items-center justify-center border group-hover:scale-105 transition-transform duration-300 ${spec.color}`}>
-                      <IconComponent className="h-5 w-5 stroke-[2]" />
-                    </div>
-                    <span className="text-xs font-mono text-zinc-650 tracking-widest">{spec.num} — SPECIALTY</span>
-                  </div>
-                  
-                  <h3 id={`spec-title-${i}`} className="font-display font-bold text-zinc-100 text-lg sm:text-xl mb-3 tracking-tight">
-                    {spec.label}
-                  </h3>
-                  
-                  <p id={`spec-desc-${i}`} className="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-6">
-                    {spec.description}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-zinc-800/60 pt-4 mt-2">
-                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">Iterative Dev Mode</span>
-                  <span className="text-xs text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-mono">View Work →</span>
-                </div>
-              </div>
-            );
-          })}
-        </motion.div>
-
+                {fact.value}
+              </p>
+              <p className="text-xs text-[#C9D6E8] leading-relaxed">
+                {fact.note}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

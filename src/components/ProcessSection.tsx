@@ -1,98 +1,176 @@
-import { motion } from "motion/react";
-import { processSteps } from "../data/projects";
-import { ArrowRight, Sparkles, Sliders, Milestone } from "lucide-react";
+import { useState } from "react";
+import { Plus, Minus, Monitor } from "lucide-react";
+import { AUDIENCE_PROFILES, FAQ_ITEMS, VISIT_STEPS } from "../data/services";
+import officeSetupIllus from "../assets/images/illus_home_office_setup_1798541990613.jpg";
 
 export default function ProcessSection() {
+  const [audienceIdx, setAudienceIdx] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number>(0);
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const activeAudience = AUDIENCE_PROFILES[audienceIdx];
+
   return (
-    <section id="process" className="py-20 md:py-28 bg-[#09090b] border-t border-zinc-900 px-4 md:px-6">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Header Block */}
-        <div id="process-header" className="max-w-3xl mb-16 md:mb-20">
-          <div id="process-meta-header" className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 mb-3">
-            <Milestone className="h-3.5 w-3.5 text-indigo-500" />
-            <span>HOW WE CO-CREATE Process</span>
-          </div>
-          <h2 id="process-title" className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white leading-tight">
-            The Design Blueprint
-          </h2>
-          <p id="process-desc" className="text-zinc-400 text-sm sm:text-base mt-2">
-            No templates. No assembly lines. I employ an iterative, collaborative process mapped specifically to your operational requirements.
-          </p>
-        </div>
+    <section
+      id="process"
+      className="bg-[#142A50] text-white py-16 md:py-24 border-b border-[#25416E]"
+    >
+      <div className="max-w-7xl mx-auto px-5 md:px-8 space-y-20">
+        {/* Who Stefan helps — interactive tabs + matching home/office illustration */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="space-y-3">
+              <p className="text-xs text-[#9AB0CC]">Who This Is Built For</p>
+              <h2 className="font-display font-semibold text-3xl md:text-[34px] leading-[1.15] tracking-[-0.025em] text-white">
+                Practical IT support tailored to how you actually work.
+              </h2>
+            </div>
 
-        {/* Steps Grid */}
-        <div id="process-steps-columns" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {processSteps.map((step, index) => (
-            <motion.div
-              key={step.number}
-              id={`process-step-item-${index}`}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="group relative flex flex-col justify-between p-6 rounded-3xl bg-zinc-900 border border-zinc-800 hover:border-zinc-700 shadow-md transition-all duration-300 h-full"
+            <div
+              role="tablist"
+              aria-label="Client types"
+              className="flex flex-wrap gap-x-6 gap-y-2 border-b border-[#25416E]"
             >
-              <div>
-                {/* Number floating */}
-                <div 
-                  id={`process-num-${index}`}
-                  className="font-display text-4xl sm:text-5xl font-black text-zinc-800 group-hover:text-zinc-700 transition-colors duration-300 mb-6 leading-none"
-                >
-                  {step.number}
+              {AUDIENCE_PROFILES.map((profile, idx) => {
+                const selected = audienceIdx === idx;
+                return (
+                  <button
+                    key={profile.label}
+                    role="tab"
+                    type="button"
+                    aria-selected={selected}
+                    onClick={() => setAudienceIdx(idx)}
+                    className={`pb-3 text-sm whitespace-nowrap shrink-0 border-b-2 -mb-px transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7FC4F7] ${
+                      selected
+                        ? "border-[#7FC4F7] text-white font-semibold"
+                        : "border-transparent text-[#9AB0CC] hover:text-white"
+                    }`}
+                  >
+                    {profile.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div role="tabpanel" className="space-y-4 pt-1">
+              <h3 className="font-display font-semibold text-xl sm:text-2xl text-white tracking-[-0.02em] leading-[1.25]">
+                {activeAudience.headline}
+              </h3>
+              <p className="text-[15px] text-[#C9D6E8] leading-[1.68] max-w-2xl">
+                {activeAudience.description}
+              </p>
+              <div className="pt-3 border-t border-[#25416E] space-y-2.5">
+                {activeAudience.examples.map((item) => (
+                  <p
+                    key={item}
+                    className="text-sm text-white flex items-start gap-2.5"
+                  >
+                    <span className="text-[#7FC4F7]" aria-hidden="true">
+                      —
+                    </span>
+                    <span>{item}</span>
+                  </p>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="aspect-[4/3] w-full rounded-lg overflow-hidden bg-[#0D1E3A] border border-[#25416E]">
+              {!imgFailed ? (
+                <img
+                  src={officeSetupIllus}
+                  alt="Flat vector illustration of a laptop, desktop monitor, Wi-Fi router, and printer set up on a navy desk"
+                  referrerPolicy="no-referrer"
+                  onError={() => setImgFailed(true)}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-[#C9D6E8]">
+                  <Monitor className="h-7 w-7" />
+                  <span className="text-xs font-medium">
+                    Home &amp; Office Setup
+                  </span>
                 </div>
-                
-                {/* Text titles */}
-                <h3 
-                  id={`process-step-title-${index}`}
-                  className="font-display font-extrabold text-white text-base sm:text-lg mb-2 tracking-tight transition-colors"
-                >
-                  {step.title}
-                </h3>
-                
-                <p 
-                  id={`process-step-desc-${index}`}
-                  className="text-zinc-400 group-hover:text-zinc-300 text-xs sm:text-sm leading-relaxed mb-6 transition-colors"
-                >
-                  {step.description}
-                </p>
-              </div>
-
-              {/* Minimalist interactive arrow indicator */}
-              <div className="flex items-center gap-1.5 self-start text-[10px] font-mono tracking-widest uppercase text-zinc-500 group-hover:text-white transition-colors">
-                <span>STAGE {step.number}</span>
-                <ArrowRight className="h-3 w-3 transform group-hover:translate-x-1.5 transition-transform text-zinc-500 group-hover:text-white" />
-              </div>
-
-              {/* Decorative line joining cards on desktop (with absolute indexes) */}
-              {index < 3 && (
-                <div className="hidden lg:block absolute top-1/2 -right-4 w-8 h-[1px] bg-zinc-800 group-hover:bg-zinc-700 z-10 pointer-events-none" />
               )}
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Dynamic callout banner under process - Bento Grid format */}
-        <div id="process-callout-banner" className="mt-16 bg-zinc-900 text-zinc-100 rounded-3xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border border-zinc-800 shadow-lg">
-          <div className="space-y-2 text-center md:text-left">
-            <h4 className="font-display font-extrabold text-xl sm:text-2xl text-white">
-              Need a completely tailormade layout?
-            </h4>
-            <p className="text-zinc-400 text-xs sm:text-sm">
-              We can map custom integrations (booking systems, private pupil portals, real estate MLS syncs).
+            </div>
+            <p className="mt-2.5 text-xs text-[#9AB0CC]">
+              Laptops, desktop workstations, office printers, and home/office Wi-Fi
+              configured to run smoothly together.
             </p>
           </div>
-          <button
-            onClick={() => {
-              const el = document.getElementById("estimator");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
-            className="flex-shrink-0 bg-white text-zinc-950 font-bold text-xs px-6 py-3.5 rounded-xl hover:bg-zinc-200 transition-all cursor-pointer shadow-sm active:scale-95 text-center w-full md:w-auto"
-          >
-            Calculate Your Package
-          </button>
         </div>
 
+        {/* 4-step callout workflow */}
+        <div className="space-y-8 pt-12 border-t border-[#25416E]">
+          <div className="space-y-2">
+            <p className="text-xs text-[#9AB0CC]">How a Callout Works</p>
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-white">
+              From error screen to working desk in four steps.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+            {VISIT_STEPS.map((step) => (
+              <div
+                key={step.number}
+                className="pt-5 border-t border-white/40 space-y-2.5"
+              >
+                <span className="font-mono tabular-nums text-xs text-[#9AB0CC] block">
+                  {step.number}.
+                </span>
+                <h3 className="font-display font-semibold text-base sm:text-[17px] text-white tracking-[-0.015em]">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#C9D6E8] leading-[1.6]">
+                  {step.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Minimalist FAQ Ledger */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pt-12 border-t border-[#25416E]">
+          <div className="lg:col-span-4 space-y-2">
+            <p className="text-xs text-[#9AB0CC]">Common Questions</p>
+            <h2 className="font-display font-semibold text-2xl sm:text-3xl tracking-[-0.025em] text-white">
+              Straight answers before you message.
+            </h2>
+          </div>
+
+          <div className="lg:col-span-8 border-t border-[#25416E]">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.question} className="border-b border-[#25416E]">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full py-5 flex items-center justify-between gap-6 text-left cursor-pointer group"
+                  >
+                    <span className="font-display font-medium text-base sm:text-[17px] text-white group-hover:text-[#7FC4F7] transition-colors">
+                      {item.question}
+                    </span>
+                    <span className="shrink-0 text-[#C9D6E8]">
+                      {isOpen ? (
+                        <Minus className="h-4 w-4" />
+                      ) : (
+                        <Plus className="h-4 w-4" />
+                      )}
+                    </span>
+                  </button>
+                  {isOpen && (
+                    <p className="pb-5 pr-8 text-sm sm:text-[15px] text-[#C9D6E8] leading-[1.65] max-w-2xl">
+                      {item.answer}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );
