@@ -2,7 +2,7 @@ import { AudienceProfile, FaqItem, RepairService, SideProject, VisitStep } from 
 
 export const BUSINESS_INFO = {
   name: "Stefan Ojietu",
-  role: "IT Specialist · Home & Office Computer Repairs",
+  role: "Computer Engineer & IT Specialist · Home & Office Repairs",
   phoneDisplay: "+234 806 476 3992",
   whatsappNumber: "2348064763992",
   email: "stefanojietu@gmail.com",

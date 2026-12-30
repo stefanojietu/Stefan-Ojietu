@@ -53,7 +53,8 @@ export default function Footer() {
                 Reliable hands-on tech help when your computer cannot stay down.
               </h2>
               <p className="text-[15px] text-[#C9D6E8] leading-[1.68]">
-                I am Stefan Ojietu, a Lagos-based IT specialist focused on home
+                I am Stefan Ojietu, a Lagos-based computer engineer and IT
+                specialist focused on home
                 and office computer troubleshooting, hardware upgrades, network
                 setup, and printer support for busy professionals, students, and
                 individuals. Whether you need a fast fix before a deadline or an
